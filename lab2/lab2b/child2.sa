@@ -1,0 +1,33 @@
+;/*
+; * child2.sa
+;*
+;*  Created on: Nov 12, 2025
+; *      Author: hp
+; */
+		     .global _child2
+		     .global _w
+_child2  	.cproc ap,bp,cnt; a(i),b(i),n
+			.reg ai,bi,wi,prod,sum,wp
+
+			;initialisation
+			zero sum
+			mvkl _w,wp
+			mvkh _w,wp; wp=&wi
+loop:
+			[!cnt] b label1
+			ldh *ap++,ai;
+			ldh *bp++,bi;
+			ldh *wp++,wi;
+			;c+=wi*ai+bi
+			mpy ai,wi,prod; prod=ai*wi
+			add sum,bi,sum
+			add prod,sum,sum
+			;decrementation (compteur)
+			sub cnt,1,cnt
+			[cnt] b loop
+label1:
+			.return sum ;
+			.endproc
+
+
+

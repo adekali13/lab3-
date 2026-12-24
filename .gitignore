@@ -1,0 +1,9 @@
+# CCS generated outputs / local workspace files
+Debug/
+Release/
+.metadata/
+*.obj
+*.out
+*.map
+*.d
+*.launch
